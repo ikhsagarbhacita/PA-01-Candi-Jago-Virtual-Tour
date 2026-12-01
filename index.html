@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Malang Heritage - Candi Jago Virtual Tour</title>
+
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+
+    <style>
+
+        :root {
+            --green: #24362d;
+            --gold: #d8be83;
+            --cream: #f4efdf;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: var(--green);
+            color: var(--cream);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 12px 18px;
+            background: var(--gold);
+            color: var(--green);
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 1px solid #ffffff55;
+            color: var(--cream);
+        }
+
+        /* =========================
+           MAIN MENU
+        ========================= */
+
+        #menu {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-color: #24362d;
+            background-position: center;
+            background-size: cover;
+            overflow-y: auto;
+        }
+
+        .menu-content {
+            width: 100%;
+            max-width: 490px;
+            padding: 36px;
+            background: #24362def;
+            border: 1px solid #d8be8366;
+            border-radius: 12px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 46px;
+            margin: 16px 0;
+        }
+
+        h1 span {
+            display: block;
+            color: var(--gold);
+            font-size: 28px;
+            margin-top: 6px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .menu-buttons {
+            display: grid;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .location {
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        #menuStatus {
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .footer {
+            font-size: 11px;
+            opacity: .65;
+            margin-top: 20px;
+        }
+
+        /* =========================
+           VIRTUAL TOUR
+        ========================= */
+
+        #scene {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .brand {
+            background: #24362deb;
+            padding: 13px 16px;
+            border-radius: 6px;
+            color: var(--gold);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            pointer-events: auto;
+        }
+
+        .bottom-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 15px;
+            right: 15px;
+            margin: auto;
+            max-width: 530px;
+            z-index: 10;
+            padding: 18px 22px;
+            background: #24362de8;
+            border: 1px solid #d8be8344;
+            border-radius: 10px;
+        }
+
+        #areaNumber {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        #areaName {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            margin: 8px 0;
+        }
+
+        #areaDescription {
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .navigation button {
+            flex: 1;
+        }
+
+        #tourStatus {
+            font-size: 11px;
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        #loadingBox {
+            position: fixed;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            width: max-content;
+            max-width: 85%;
+            padding: 20px;
+            border-radius: 8px;
+            background: #24362df5;
+            text-align: center;
+        }
+
+        #loadingBox button {
+            margin-top: 10px;
+        }
+
+        /* =========================
+           INFORMATION PANEL
+        ========================= */
+
+        #modal {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #000a;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: var(--cream);
+            color: var(--green);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid #24362d33;
+            padding-bottom: 14px;
+        }
+
+        #modalTitle {
+            font-family: Georgia, serif;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        #closeInfo {
+            background: transparent;
+            font-size: 26px;
+            padding: 0 8px;
+        }
+
+        .modal-content h3 {
+            font-family: Georgia, serif;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+
+        .modal-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .modal-content a {
+            color: #385d46;
+        }
+
+        .modal-content li {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .preview-photo {
+            width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            background: #ddd;
+            border-radius: 6px;
+            margin-top: 18px;
+        }
+
+        .caption {
+            font-size: 11px;
+            color: #626b60;
+        }
+
+        .fact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .fact-table td {
+            padding: 10px;
+            border-bottom: 1px solid #24362d22;
+        }
+
+        .fact-table td:first-child {
+            width: 35%;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #e5ddc6;
+            border-left: 3px solid #a88d52;
+            padding: 12px 15px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .modal-back {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 34px;
+            }
+
+            h1 span {
+                font-size: 24px;
+            }
+
+            .menu-content {
+                padding: 24px;
+            }
+
+            .brand {
+                font-size: 11px;
+            }
+
+            .top-actions button {
+                font-size: 10px;
+                padding: 8px;
+            }
+
+            .bottom-panel {
+                padding: 12px;
+            }
+
+            #areaName {
+                font-size: 19px;
+            }
+
+            .navigation button {
+                font-size: 11px;
+                padding: 10px 6px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         MAIN MENU
+    ========================== -->
+
+    <section id="menu">
+
+        <div class="menu-content">
+
+            <div class="eyebrow">
+                VIRTUAL HERITAGE EXPERIENCE
+            </div>
+
+            <h1>
+                Malang Heritage
+                <span>Candi Jago Virtual Tour</span>
+            </h1>
+
+            <div class="location">
+                Tumpang, Kabupaten Malang, Jawa Timur
+            </div>
+
+            <p>
+                Jelajahi salah satu peninggalan sejarah
+                Kerajaan Singhasari melalui dokumentasi
+                panorama, navigasi interaktif, dan
+                informasi edukatif mengenai Candi Jago.
+            </p>
+
+            <div class="menu-buttons">
+
+                <button id="startBtn" disabled>
+                    Mulai Virtual Tour
+                </button>
+
+                <button class="secondary"
+                        onclick="showGuide()">
+                    Panduan Penggunaan
+                </button>
+
+                <button class="secondary"
+                        onclick="showAbout()">
+                    Tentang Aplikasi
+                </button>
+
+                <button class="secondary"
+                        onclick="choosePhotos()">
+                    Muat Foto Panorama
+                </button>
+
+            </div>
+
+            <p id="menuStatus">
+                Menyiapkan lingkungan virtual...
+            </p>
+
+            <div class="footer">
+                Final Project Realitas Terkembang — 2026
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         VR SCENE
+    ========================== -->
+
+    <a-scene
+        id="scene"
+        embedded
+        loading-screen="enabled: false"
+        vr-mode-ui="enabled: false"
+        renderer="colorManagement: true">
+
+        <!-- PANORAMA -->
+
+        <a-sky
+            id="sky"
+            radius="50"
+            color="#ffffff"
+            rotation="0 -90 0">
+        </a-sky>
+
+
+        <!-- HOTSPOT GROUP -->
+
+        <a-entity id="hotspots" visible="false">
+
+            <!-- INFORMATION HOTSPOT -->
+
+            <a-entity
+                id="infoButton"
+                position="0 1.4 -4">
+
+                <a-circle
+                    id="infoHit"
+                    class="clickable"
+                    radius="0.32"
+                    color="#24362d"
+                    material="shader: flat; side: double">
+                </a-circle>
+
+                <a-ring
+                    radius-inner="0.29"
+                    radius-outer="0.32"
+                    color="#d8be83"
+                    position="0 0 0.01">
+                </a-ring>
+
+                <a-text
+                    value="i"
+                    align="center"
+                    color="#ffffff"
+                    width="3"
+                    position="0 0 0.03">
+                </a-text>
+
+                <a-text
+                    value="Informasi"
+                    align="center"
+                    color="#ffffff"
+                    width="2.8"
+                    position="0 -0.5 0">
+                </a-text>
+
+            </a-entity>
+
+
+            <!-- NEXT HOTSPOT -->
+
+            <a-entity
+                id="nextButton"
+                position="2.5 0 -4">
+
+                <a-circle
+                    id="nextHit"
+                    class="clickable"
+                    radius="0.35"
+                    color="#d8be83"
+                    material="shader: flat; side: double">
+                </a-circle>
+
+                <a-text
+                    value=">"
+                    align="center"
+                    color="#24362d"
+                    width="4"
+                    position="0 0 0.03">
+                </a-text>
+
+                <a-text
+                    value="Berikutnya"
+                    align="center"
+                    color="#ffffff"
+                    width="2.8"
+                    position="0 -0.52 0">
+                </a-text>
+
+            </a-entity>
+
+
+            <!-- PREVIOUS HOTSPOT -->
+
+            <a-entity
+                id="prevButton"
+                position="-2.5 0 -4"
+                visible="false">
+
+                <a-circle
+                    id="prevHit"
+                    radius="0.35"
+                    color="#d8be83"
+                    material="shader: flat; side: double">
+                </a-circle>
+
+                <a-text
+                    value="<"
+                    align="center"
+                    color="#24362d"
+                    width="4"
+                    position="0 0 0.03">
+                </a-text>
+
+                <a-text
+                    value="Sebelumnya"
+                    align="center"
+                    color="#ffffff"
+                    width="2.8"
+                    position="0 -0.52 0">
+                </a-text>
+
+            </a-entity>
+
+        </a-entity>
+
+
+        <!-- CAMERA -->
+
+        <a-camera
+            id="camera"
+            position="0 0 0"
+            wasd-controls="enabled: false"
+            look-controls="
+                enabled: true;
+                mouseEnabled: true;
+                touchEnabled: true;
+                pointerLockEnabled: false;
+            ">
+
+            <!-- Mouse interaction -->
+
+            <a-entity
+                cursor="rayOrigin: mouse; fuse: false"
+                raycaster="objects: .clickable">
+            </a-entity>
+
+        </a-camera>
+
+    </a-scene>
+
+
+    <!-- =========================
+         TOUR HUD
+    ========================== -->
+
+    <div id="hud" hidden>
+
+        <div class="topbar">
+
+            <div class="brand">
+                Malang Heritage | Candi Jago
+            </div>
+
+            <div class="top-actions">
+
+                <button onclick="choosePhotos()">
+                    Muat Foto
+                </button>
+
+                <button onclick="toggleFullscreen()">
+                    Fullscreen
+                </button>
+
+                <button onclick="backToMenu()">
+                    Menu
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="bottom-panel">
+
+            <div id="areaNumber">
+                TITIK 01 / 02
+            </div>
+
+            <h2 id="areaName"></h2>
+
+            <p id="areaDescription"></p>
+
+            <div class="navigation">
+
+                <button id="prevNav"
+                        onclick="previousArea()">
+                    Sebelumnya
+                </button>
+
+                <button onclick="showInformation()">
+                    Informasi
+                </button>
+
+                <button id="nextNav"
+                        onclick="nextArea()">
+                    Berikutnya
+                </button>
+
+            </div>
+
+            <div id="tourStatus">
+                Klik dan geser mouse untuk melihat sekitar.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOADING AND ERROR PANEL -->
+
+    <div id="loadingBox" hidden>
+
+        <div id="loadingText">
+            Memuat panorama...
+        </div>
+
+        <button id="retryPhoto"
+                onclick="choosePhotos()"
+                hidden>
+            Pilih Foto dari Laptop
+        </button>
+
+    </div>
+
+
+    <!-- FILE INPUT -->
+
+    <input
+        type="file"
+        id="photoInput"
+        accept="image/*"
+        multiple
+        hidden>
+
+
+    <!-- INFORMATION MODAL -->
+
+    <div id="modal" hidden>
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle"></h2>
+
+                <button id="closeInfo"
+                        onclick="closeModal()">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="modalBody"></div>
+
+            <button class="modal-back"
+                    onclick="closeModal()">
+                Kembali
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const $ = id => document.getElementById(id);
+
+
+        // ==============================
+        // CULTURAL HERITAGE CONTENT
+        // ==============================
+
+        const AREAS = [
+
+            {
+                original:
+                    "202_Candi_Jago_(38617720590).jpg",
+
+                alternative:
+                    "candi_jago_01.jpg",
+
+                image: null,
+
+                name:
+                    "Sejarah dan Lingkungan Candi Jago",
+
+                description:
+                    "Mengenal situs peninggalan Kerajaan " +
+                    "Singhasari melalui titik pengamatan pertama.",
+
+                source:
+                    "https://commons.wikimedia.org/wiki/" +
+                    "File:202_Candi_Jago_(38617720590).jpg",
+
+                information: `
+
+                    <h3>Profil Candi Jago</h3>
+
+                    <table class="fact-table">
+
+                        <tr>
+                            <td>Nama</td>
+                            <td>Candi Jago</td>
+                        </tr>
+
+                        <tr>
+                            <td>Nama historis</td>
+                            <td>Jajaghu</td>
+                        </tr>
+
+                        <tr>
+                            <td>Lokasi</td>
+                            <td>
+                                Kecamatan Tumpang,
+                                Kabupaten Malang,
+                                Jawa Timur
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Periode</td>
+                            <td>Abad ke-13</td>
+                        </tr>
+
+                        <tr>
+                            <td>Kerajaan</td>
+                            <td>Singhasari</td>
+                        </tr>
+
+                        <tr>
+                            <td>Tokoh terkait</td>
+                            <td>Raja Wisnuwardhana</td>
+                        </tr>
+
+                    </table>
+
+
+                    <h3>Sejarah Candi Jago</h3>
+
+                    <p>
+                        Candi Jago merupakan peninggalan
+                        sejarah dari masa Kerajaan
+                        Singhasari yang berada di
+                        Kecamatan Tumpang, Kabupaten Malang.
+                        Candi ini juga dikenal dengan
+                        nama Jajaghu.
+                    </p>
+
+                    <p>
+                        Pembangunan Candi Jago berkaitan
+                        dengan pendharmaan Raja Wisnuwardhana,
+                        salah satu penguasa Kerajaan Singhasari
+                        yang wafat pada tahun 1268.
+                    </p>
+
+                    <p>
+                        Keberadaan candi tersebut menjadi
+                        salah satu bukti perkembangan
+                        kehidupan keagamaan, kebudayaan,
+                        dan seni arsitektur masyarakat
+                        Jawa Timur pada masa kerajaan
+                        Hindu-Buddha.
+                    </p>
+
+
+                    <h3>Nilai Keagamaan dan Budaya</h3>
+
+                    <p>
+                        Candi Jago memperlihatkan perpaduan
+                        unsur kebudayaan Hindu dan Buddha.
+                        Hal tersebut dapat dipelajari melalui
+                        berbagai relief dan peninggalan
+                        arkeologis yang berkaitan dengan
+                        situs tersebut.
+                    </p>
+
+
+                    <h3>Lingkungan Situs</h3>
+
+                    <p>
+                        Candi Jago berada di kawasan
+                        permukiman Kecamatan Tumpang.
+                        Lingkungan di sekitar bangunan
+                        menjadi bagian penting dalam
+                        pengalaman kunjungan dan
+                        pengamatan situs sejarah.
+                    </p>
+
+
+                    <h3>Aktivitas Observasi</h3>
+
+                    <ul>
+
+                        <li>
+                            Amati bentuk keseluruhan
+                            bangunan candi.
+                        </li>
+
+                        <li>
+                            Perhatikan susunan teras
+                            bertingkat pada bangunan.
+                        </li>
+
+                        <li>
+                            Amati lingkungan sekitar
+                            situs dari berbagai arah.
+                        </li>
+
+                        <li>
+                            Identifikasi perbedaan
+                            bangunan candi dengan
+                            lingkungan modern di sekitarnya.
+                        </li>
+
+                    </ul>
+
+                `
+            },
+
+
+            {
+                original:
+                    "203_Candi_Jago_(38617717360).jpg",
+
+                alternative:
+                    "candi_jago_02.jpg",
+
+                image: null,
+
+                name:
+                    "Arsitektur dan Relief Candi Jago",
+
+                description:
+                    "Mengamati karakteristik bangunan, " +
+                    "susunan teras, serta nilai seni relief candi.",
+
+                source:
+                    "https://commons.wikimedia.org/wiki/" +
+                    "File:203_Candi_Jago_(38617717360).jpg",
+
+                information: `
+
+                    <h3>Karakteristik Arsitektur</h3>
+
+                    <p>
+                        Candi Jago memiliki karakteristik
+                        berupa susunan teras bertingkat
+                        dengan bagian bangunan yang
+                        semakin mengecil ke arah atas.
+                    </p>
+
+                    <p>
+                        Kondisi bagian atas bangunan
+                        saat ini tidak lagi utuh.
+                        Meskipun demikian, bagian teras
+                        dan relief yang masih ada
+                        memberikan gambaran mengenai
+                        perkembangan arsitektur pada
+                        masa Kerajaan Singhasari.
+                    </p>
+
+
+                    <h3>Material Bangunan</h3>
+
+                    <p>
+                        Bangunan Candi Jago menggunakan
+                        batu sebagai material utama.
+                        Susunan batu tersebut membentuk
+                        struktur bangunan sekaligus
+                        menjadi media bagi pahatan relief.
+                    </p>
+
+
+                    <h3>Relief Candi Jago</h3>
+
+                    <p>
+                        Relief merupakan salah satu
+                        unsur penting pada Candi Jago.
+                        Pahatan tersebut menggambarkan
+                        berbagai cerita yang mengandung
+                        nilai moral, keagamaan, dan
+                        kebudayaan.
+                    </p>
+
+
+                    <h4>1. Kunjarakarna</h4>
+
+                    <p>
+                        Kisah perjalanan spiritual
+                        yang berkaitan dengan ajaran
+                        Buddha, perbuatan manusia,
+                        dan akibat dari tindakan
+                        yang dilakukan.
+                    </p>
+
+
+                    <h4>2. Pancatantra</h4>
+
+                    <p>
+                        Kumpulan cerita yang menyampaikan
+                        nilai moral melalui kisah kehidupan,
+                        termasuk cerita dengan tokoh
+                        binatang.
+                    </p>
+
+
+                    <h4>3. Parthayajna</h4>
+
+                    <p>
+                        Kisah yang berkaitan dengan
+                        perjalanan Arjuna dan usaha
+                        dalam mencapai tujuan melalui
+                        pengendalian diri.
+                    </p>
+
+
+                    <h4>4. Arjunawiwaha</h4>
+
+                    <p>
+                        Kisah mengenai Arjuna yang
+                        menjalani pertapaan dan
+                        menghadapi berbagai ujian.
+                        Cerita tersebut mengandung
+                        nilai keteguhan dan
+                        tanggung jawab.
+                    </p>
+
+
+                    <h3>Pelestarian Warisan Budaya</h3>
+
+                    <p>
+                        Candi Jago memiliki nilai sejarah,
+                        arsitektur, dan kebudayaan yang
+                        penting untuk dipertahankan.
+                        Pelestarian dilakukan agar
+                        peninggalan tersebut dapat
+                        dipelajari oleh generasi berikutnya.
+                    </p>
+
+                    <p>
+                        Dokumentasi digital dan virtual
+                        tour dapat menjadi media pendukung
+                        untuk memperkenalkan situs budaya
+                        kepada masyarakat yang belum
+                        dapat mengunjunginya secara langsung.
+                    </p>
+
+
+                    <h3>Aktivitas Observasi</h3>
+
+                    <ul>
+
+                        <li>
+                            Perhatikan susunan batu
+                            dan bentuk teras candi.
+                        </li>
+
+                        <li>
+                            Amati bagian dinding
+                            yang memiliki relief.
+                        </li>
+
+                        <li>
+                            Bandingkan kedua
+                            titik pengamatan.
+                        </li>
+
+                        <li>
+                            Identifikasi karakteristik
+                            arsitektur tradisional
+                            pada bangunan candi.
+                        </li>
+
+                    </ul>
+
+                `
+            }
+
+        ];
+
+
+        let currentArea = 0;
+        let sceneReady = false;
+        let tourActive = false;
+        let requestId = 0;
+
+        const localURLs = new Map();
+
+
+        // ==============================
+        // IMAGE VALIDATION
+        // ==============================
+
+        function checkImage(path) {
+
+            return new Promise(resolve => {
+
+                const img = new Image();
+
+                img.onload = () => {
+
+                    console.log(
+                        "Foto ditemukan:",
+                        path,
+                        img.naturalWidth,
+                        img.naturalHeight
+                    );
+
+                    resolve(true);
+
+                };
+
+                img.onerror = () => resolve(false);
+
+                img.src = path;
+
+            });
+
+        }
+
+
+        // ==============================
+        // AUTOMATIC FILE SEARCH
+        // ==============================
+
+        async function findImage(area) {
+
+            const folders = [
+
+                "./assets/panoramas/",
+                "./assets/panaromas/",
+                "./assets/panorama/",
+                "./Assets/panoramas/",
+                "./Assets/panorama/",
+                "./assets/",
+                "./Assets/",
+                "./"
+
+            ];
+
+            for (const folder of folders) {
+
+                const names = [
+                    area.original,
+                    area.alternative
+                ];
+
+                for (const name of names) {
+
+                    const path = folder + name;
+
+                    if (await checkImage(path)) {
+
+                        return path;
+
+                    }
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        async function preparePhotos() {
+
+            $("menuStatus").textContent =
+                "Memeriksa file panorama...";
+
+            await Promise.all(
+
+                AREAS.map(async area => {
+
+                    if (!area.image) {
+
+                        const found = await findImage(area);
+
+                        if (!area.image) {
+                            area.image = found;
+                        }
+
+                    }
+
+                })
+
+            );
+
+            updateMenuStatus();
+
+        }
+
+
+        function updateMenuStatus() {
+
+            const total = AREAS.filter(
+                area => area.image
+            ).length;
+
+            if (AREAS[0].image) {
+
+                $("menu").style.backgroundImage =
+                    `linear-gradient(
+                        #17281d88,
+                        #17281dcc
+                    ), url("${AREAS[0].image}")`;
+
+            }
+
+            $("menuStatus").textContent =
+
+                total === AREAS.length
+
+                    ? "Seluruh foto siap. Silakan mulai virtual tour."
+
+                    : `${total}/${AREAS.length} foto ditemukan. ` +
+                      "Gunakan Muat Foto Panorama jika diperlukan.";
+
+        }
+
+
+        // ==============================
+        // INITIALIZATION
+        // ==============================
+
+        function initialize() {
+
+            if (sceneReady) return;
+
+            sceneReady = true;
+
+            $("startBtn").disabled = false;
+
+            preparePhotos();
+
+        }
+
+
+        if ($("scene").hasLoaded) {
+
+            initialize();
+
+        } else {
+
+            $("scene").addEventListener(
+                "loaded",
+                initialize,
+                { once: true }
+            );
+
+        }
+
+
+        // ==============================
+        // MANUAL PHOTO INPUT
+        // ==============================
+
+        function choosePhotos() {
+
+            $("photoInput").click();
+
+        }
+
+
+        $("photoInput").addEventListener(
+            "change",
+
+            async event => {
+
+                const files = Array.from(
+                    event.target.files
+                );
+
+                if (!files.length) return;
+
+                let assigned = 0;
+
+                const sorted = files.sort(
+                    (a, b) => a.name.localeCompare(b.name)
+                );
+
+                for (let i = 0; i < sorted.length; i++) {
+
+                    const file = sorted[i];
+
+                    let index = AREAS.findIndex(area =>
+
+                        file.name === area.original ||
+
+                        file.name === area.alternative
+
+                    );
+
+                    if (index === -1) {
+
+                        index = sorted.length === 1
+
+                            ? currentArea
+
+                            : i;
+
+                    }
+
+                    if (index >= AREAS.length) continue;
+
+                    const url = URL.createObjectURL(file);
+
+                    const valid = await checkImage(url);
+
+                    if (!valid) {
+
+                        URL.revokeObjectURL(url);
+
+                        continue;
+
+                    }
+
+                    const previousURL = localURLs.get(index);
+
+                    if (previousURL) {
+                        URL.revokeObjectURL(previousURL);
+                    }
+
+                    localURLs.set(index, url);
+
+                    AREAS[index].image = url;
+
+                    assigned++;
+
+                }
+
+                event.target.value = "";
+
+                updateMenuStatus();
+
+                if (!assigned) {
+
+                    alert(
+                        "Foto tidak dapat dibaca. " +
+                        "Pastikan file merupakan gambar yang valid."
+                    );
+
+                    return;
+
+                }
+
+                if (tourActive) {
+
+                    changeScene(currentArea);
+
+                }
+
+            }
+
+        );
+
+
+        // ==============================
+        // HOTSPOT VISIBILITY
+        // ==============================
+
+        function setHotspots(enabled) {
+
+            $("hotspots").setAttribute(
+                "visible",
+                enabled
+            );
+
+            const previous =
+                enabled && currentArea > 0;
+
+            const next =
+                enabled && currentArea < AREAS.length - 1;
+
+            $("prevButton").setAttribute(
+                "visible",
+                previous
+            );
+
+            $("nextButton").setAttribute(
+                "visible",
+                next
+            );
+
+            $("infoHit").classList.toggle(
+                "clickable",
+                enabled
+            );
+
+            $("prevHit").classList.toggle(
+                "clickable",
+                previous
+            );
+
+            $("nextHit").classList.toggle(
+                "clickable",
+                next
+            );
+
+        }
+
+
+        // ==============================
+        // PANORAMA NAVIGATION
+        // ==============================
+
+        async function changeScene(index) {
+
+            if (!sceneReady || !tourActive) return;
+
+            if (index < 0 || index >= AREAS.length) {
+
+                return;
+
+            }
+
+            currentArea = index;
+
+            const request = ++requestId;
+
+            const area = AREAS[currentArea];
+
+            closeModal();
+
+            setHotspots(false);
+
+            $("areaNumber").textContent =
+
+                "TITIK " +
+
+                String(currentArea + 1).padStart(2, "0") +
+
+                " / " +
+
+                String(AREAS.length).padStart(2, "0");
+
+            $("areaName").textContent =
+                area.name;
+
+            $("areaDescription").textContent =
+                area.description;
+
+            $("prevNav").disabled =
+                currentArea === 0;
+
+            $("nextNav").disabled =
+                currentArea === AREAS.length - 1;
+
+            $("loadingBox").hidden = false;
+
+            $("retryPhoto").hidden = true;
+
+            $("loadingText").textContent =
+                "Memuat foto panorama...";
+
+            $("tourStatus").textContent =
+                "Memuat lingkungan virtual...";
+
+
+            if (!area.image) {
+
+                const found = await findImage(area);
+
+                if (!area.image) {
+                    area.image = found;
+                }
+
+            }
+
+
+            if (request !== requestId || !tourActive) {
+
+                return;
+
+            }
+
+
+            if (!area.image) {
+
+                showLoadError();
+
+                return;
+
+            }
+
+
+            const sky = $("sky");
+
+            let finished = false;
+
+            let timeout;
+
+
+            function cleanup() {
+
+                clearTimeout(timeout);
+
+                sky.removeEventListener(
+                    "materialtextureloaded",
+                    success
+                );
+
+                sky.removeEventListener(
+                    "materialtextureerror",
+                    failure
+                );
+
+            }
+
+
+            function success() {
+
+                if (finished) return;
+
+                finished = true;
+
+                cleanup();
+
+                if (request !== requestId || !tourActive) {
+
+                    return;
+
+                }
+
+                $("loadingBox").hidden = true;
+
+                $("tourStatus").textContent =
+                    "Klik dan geser mouse untuk melihat sekitar.";
+
+                setHotspots(true);
+
+            }
+
+
+            function failure() {
+
+                if (finished) return;
+
+                finished = true;
+
+                cleanup();
+
+                if (request !== requestId || !tourActive) {
+
+                    return;
+
+                }
+
+                showLoadError();
+
+            }
+
+
+            sky.addEventListener(
+                "materialtextureloaded",
+                success
+            );
+
+            sky.addEventListener(
+                "materialtextureerror",
+                failure
+            );
+
+
+            timeout = setTimeout(() => {
+
+                const mesh = sky.getObject3D("mesh");
+
+                const texture = mesh &&
+                    mesh.material &&
+                    mesh.material.map;
+
+                if (texture && texture.image) {
+
+                    success();
+
+                } else {
+
+                    failure();
+
+                }
+
+            }, 15000);
+
+
+            // Pemuatan foto menggunakan a-sky
+            // seperti referensi virtual tour.
+
+            sky.setAttribute(
+                "material",
+                "src",
+                area.image
+            );
+
+
+            // Menangani tekstur yang sudah tersimpan
+            // dalam cache A-Frame.
+
+            setTimeout(() => {
+
+                if (request !== requestId || finished) {
+
+                    cleanup();
+
+                    return;
+
+                }
+
+                const mesh = sky.getObject3D("mesh");
+
+                const texture = mesh &&
+                    mesh.material &&
+                    mesh.material.map;
+
+                const expected = new URL(
+                    area.image,
+                    document.baseURI
+                ).href;
+
+                if (
+                    texture &&
+                    texture.image &&
+                    texture.image.src === expected
+                ) {
+
+                    success();
+
+                }
+
+            }, 300);
+
+        }
+
+
+        function showLoadError() {
+
+            $("loadingBox").hidden = false;
+
+            $("loadingText").textContent =
+                "Foto panorama belum berhasil dimuat.";
+
+            $("retryPhoto").hidden = false;
+
+            $("tourStatus").textContent =
+                "Pilih foto panorama secara manual.";
+
+            setHotspots(false);
+
+        }
+
+
+        function startTour() {
+
+            if (!sceneReady) return;
+
+            tourActive = true;
+
+            $("menu").hidden = true;
+
+            $("hud").hidden = false;
+
+            changeScene(0);
+
+        }
+
+
+        function nextArea() {
+
+            if (currentArea < AREAS.length - 1) {
+
+                changeScene(currentArea + 1);
+
+            }
+
+        }
+
+
+        function previousArea() {
+
+            if (currentArea > 0) {
+
+                changeScene(currentArea - 1);
+
+            }
+
+        }
+
+
+        function backToMenu() {
+
+            requestId++;
+
+            tourActive = false;
+
+            setHotspots(false);
+
+            closeModal();
+
+            $("hud").hidden = true;
+
+            $("loadingBox").hidden = true;
+
+            $("menu").hidden = false;
+
+        }
+
+
+        $("startBtn").addEventListener(
+            "click",
+            startTour
+        );
+
+
+        // ==============================
+        // VR HOTSPOT INTERACTIONS
+        // ==============================
+
+        $("infoButton").addEventListener(
+            "click",
+
+            () => {
+
+                if (
+                    tourActive &&
+                    $("modal").hidden &&
+                    $("loadingBox").hidden
+                ) {
+
+                    showInformation();
+
+                }
+
+            }
+
+        );
+
+
+        $("nextButton").addEventListener(
+            "click",
+
+            () => {
+
+                if (
+                    tourActive &&
+                    $("modal").hidden &&
+                    $("loadingBox").hidden
+                ) {
+
+                    nextArea();
+
+                }
+
+            }
+
+        );
+
+
+        $("prevButton").addEventListener(
+            "click",
+
+            () => {
+
+                if (
+                    tourActive &&
+                    $("modal").hidden &&
+                    $("loadingBox").hidden
+                ) {
+
+                    previousArea();
+
+                }
+
+            }
+
+        );
+
+
+        // ==============================
+        // INFORMATION MODAL
+        // ==============================
+
+        function openModal(title, content) {
+
+            $("modalTitle").textContent = title;
+
+            $("modalBody").innerHTML = content;
+
+            $("modal").hidden = false;
+
+            document.querySelector(
+                ".modal-content"
+            ).scrollTop = 0;
+
+            $("camera").setAttribute(
+                "look-controls",
+                "enabled",
+                false
+            );
+
+        }
+
+
+        function closeModal() {
+
+            $("modal").hidden = true;
+
+            $("camera").setAttribute(
+                "look-controls",
+                "enabled",
+                true
+            );
+
+        }
+
+
+        function showInformation() {
+
+            const area = AREAS[currentArea];
+
+            const photo = area.image
+
+                ? `
+                    <img
+                        class="preview-photo"
+                        src="${area.image}"
+                        alt="Dokumentasi Candi Jago">
+
+                    <p class="caption">
+                        Dokumentasi panorama situs Candi Jago.
+                    </p>
+                  `
+
+                : "";
+
+
+            openModal(
+
+                area.name,
+
+                `
+                    ${photo}
+
+                    ${area.information}
+
+                    <div class="note">
+
+                        Dokumentasi virtual membantu
+                        pengguna mengenal situs sejarah,
+                        tetapi tidak menggantikan
+                        observasi langsung secara
+                        keseluruhan.
+
+                    </div>
+
+                    <p class="caption">
+
+                        <a href="${area.source}"
+                           target="_blank"
+                           rel="noopener">
+
+                            Sumber panorama Wikimedia Commons
+
+                        </a>
+
+                    </p>
+                `
+
+            );
+
+        }
+
+
+        // ==============================
+        // GUIDE
+        // ==============================
+
+        function showGuide() {
+
+            openModal(
+
+                "Panduan Penggunaan",
+
+                `
+
+                    <h3>Memulai Virtual Tour</h3>
+
+                    <ol>
+
+                        <li>
+                            Pilih Mulai Virtual Tour
+                            pada halaman utama.
+                        </li>
+
+                        <li>
+                            Klik dan geser mouse untuk
+                            mengatur arah pandangan.
+                        </li>
+
+                        <li>
+                            Klik hotspot berbentuk panah
+                            untuk berpindah titik pengamatan.
+                        </li>
+
+                        <li>
+                            Klik hotspot informasi
+                            untuk membaca materi edukasi.
+                        </li>
+
+                        <li>
+                            Gunakan tombol Menu untuk
+                            kembali ke halaman utama.
+                        </li>
+
+                    </ol>
+
+                    <h3>Kontrol Keyboard</h3>
+
+                    <table class="fact-table">
+
+                        <tr>
+                            <td>Panah kanan</td>
+                            <td>Panorama berikutnya</td>
+                        </tr>
+
+                        <tr>
+                            <td>Panah kiri</td>
+                            <td>Panorama sebelumnya</td>
+                        </tr>
+
+                        <tr>
+                            <td>I</td>
+                            <td>Informasi objek</td>
+                        </tr>
+
+                        <tr>
+                            <td>Escape</td>
+                            <td>Menutup informasi</td>
+                        </tr>
+
+                    </table>
+
+                    <h3>Apabila Foto Tidak Muncul</h3>
+
+                    <p>
+                        Pilih Muat Foto Panorama dan
+                        masukkan kedua file foto
+                        Candi Jago dari penyimpanan
+                        perangkat secara langsung.
+                    </p>
+
+                    <p>
+                        Pemilihan foto secara manual
+                        perlu dilakukan kembali
+                        setelah halaman dimuat ulang.
+                    </p>
+
+                `
+
+            );
+
+        }
+
+
+        // ==============================
+        // ABOUT APPLICATION
+        // ==============================
+
+        function showAbout() {
+
+            openModal(
+
+                "Tentang Aplikasi",
+
+                `
+
+                    <h3>Malang Heritage</h3>
+
+                    <p>
+                        Malang Heritage merupakan
+                        aplikasi virtual tour berbasis
+                        WebVR dengan studi kasus
+                        Candi Jago di Kabupaten Malang.
+                    </p>
+
+                    <p>
+                        Aplikasi dirancang sebagai
+                        media eksplorasi virtual dan
+                        pengenalan situs sejarah
+                        melalui dokumentasi panorama
+                        serta informasi edukatif.
+                    </p>
+
+                    <h3>Teknologi</h3>
+
+                    <p>
+                        HTML, CSS, JavaScript,
+                        A-Frame 1.7.0, Three.js,
+                        dan teknologi WebXR.
+                    </p>
+
+                    <h3>Pengembang</h3>
+
+                    <p>
+                        I Gede Ikhsa Garbhacita NP<br>
+                        235150207111072
+                    </p>
+
+                    <p>
+                        Teknik Informatika<br>
+                        Fakultas Ilmu Komputer<br>
+                        Universitas Brawijaya
+                    </p>
+
+                    <h3>Sumber Dokumentasi</h3>
+
+                    <p>
+                        Foto panorama awal:
+                        Anandajoti Bhikkhu, 2018.
+                        Wikimedia Commons.
+                    </p>
+
+                    <p>
+
+                        Lisensi:
+
+                        <a href="https://creativecommons.org/licenses/by/2.0/"
+                           target="_blank"
+                           rel="noopener">
+
+                            Creative Commons Attribution 2.0
+
+                        </a>
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+
+                            <a href="${AREAS[0].source}"
+                               target="_blank"
+                               rel="noopener">
+
+                                Panorama Candi Jago 01
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="${AREAS[1].source}"
+                               target="_blank"
+                               rel="noopener">
+
+                                Panorama Candi Jago 02
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="https://commons.wikimedia.org/wiki/Category:Candi_Jago"
+                               target="_blank"
+                               rel="noopener">
+
+                                Dokumentasi Candi Jago
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                    <h3>Rencana Pengembangan</h3>
+
+                    <p>
+                        Pengembangan selanjutnya
+                        direncanakan melalui observasi
+                        dan dokumentasi langsung
+                        di lokasi Candi Jago,
+                        penambahan titik panorama,
+                        serta penyempurnaan informasi
+                        dan navigasi virtual.
+                    </p>
+
+                `
+
+            );
+
+        }
+
+
+        // ==============================
+        // FULLSCREEN
+        // ==============================
+
+        async function toggleFullscreen() {
+
+            try {
+
+                if (!document.fullscreenElement) {
+
+                    await document.documentElement
+                        .requestFullscreen();
+
+                } else {
+
+                    await document.exitFullscreen();
+
+                }
+
+            } catch (error) {
+
+                console.warn(error);
+
+            }
+
+        }
+
+
+        // ==============================
+        // KEYBOARD CONTROL
+        // ==============================
+
+        document.addEventListener(
+
+            "keydown",
+
+            event => {
+
+                if (event.key === "Escape") {
+
+                    closeModal();
+
+                    return;
+
+                }
+
+                if (!tourActive || !$("modal").hidden) {
+
+                    return;
+
+                }
+
+                if (event.key === "ArrowRight") {
+
+                    nextArea();
+
+                }
+
+                if (event.key === "ArrowLeft") {
+
+                    previousArea();
+
+                }
+
+                if (event.key.toLowerCase() === "i") {
+
+                    showInformation();
+
+                }
+
+            }
+
+        );
+
+
+        $("modal").addEventListener(
+
+            "click",
+
+            event => {
+
+                if (event.target === $("modal")) {
+
+                    closeModal();
+
+                }
+
+            }
+
+        );
+
+    </script>
+
+    <script src="./js/heritage-hotspots.js"></script>
+
+</body>
+
+</html>ss
