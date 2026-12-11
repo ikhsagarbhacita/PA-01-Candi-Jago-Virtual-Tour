@@ -1,0 +1,102 @@
+/* ==========================================================
+   Tour Buttons | Malang Heritage
+   Tombol hotspot: info (i) + panah atas/bawah/kanan/kiri
+   Pakai: <link rel="stylesheet" href="tour-buttons.css">
+   ========================================================== */
+
+:root{
+  --hs-green-900:#1b2a21;
+  --hs-green-500:#3d5a47;
+  --hs-gold:#e0bd78;
+  --hs-gold-soft:#f1dba8;
+  --hs-cream:#f7f0dc;
+}
+
+.hs{
+  --size:56px; --dx:0; --dy:0;
+  position:relative; width:var(--size); height:var(--size);
+  border-radius:50%; border:2px solid var(--hs-gold);
+  color:var(--hs-gold-soft); cursor:pointer; padding:0;
+  background:radial-gradient(circle at 30% 25%,var(--hs-green-500),var(--hs-green-900) 85%);
+  display:grid; place-items:center;
+  font:600 24px Georgia,serif;
+  box-shadow:0 6px 16px rgba(0,0,0,.5),
+             inset 0 1px 0 rgba(255,255,255,.18),
+             0 0 0 5px rgba(224,189,120,.14);
+  transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s,color .2s,background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* cincin gelombang: penanda "bisa diklik" */
+.hs::before,.hs::after{
+  content:""; position:absolute; inset:-2px; border-radius:50%;
+  border:2px solid var(--hs-gold); opacity:0; pointer-events:none;
+  animation:hs-ripple 2.6s ease-out infinite;
+}
+.hs::after{animation-delay:1.3s}
+@keyframes hs-ripple{
+  0%{transform:scale(1);opacity:.7}
+  100%{transform:scale(1.9);opacity:0}
+}
+
+/* ikon panah */
+.hs svg{
+  width:26px; height:26px; fill:none; stroke:currentColor;
+  stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
+}
+.hs[data-dir=down]  svg{transform:rotate(180deg)}
+.hs[data-dir=left]  svg{transform:rotate(-90deg)}
+.hs[data-dir=right] svg{transform:rotate(90deg)}
+
+.hs[data-dir=up]{--dy:-1}
+.hs[data-dir=down]{--dy:1}
+.hs[data-dir=left]{--dx:-1}
+.hs[data-dir=right]{--dx:1}
+
+/* panah bergeser pelan ke arah tujuan */
+.hs-arrow svg{animation:hs-nudge 1.6s ease-in-out infinite}
+@keyframes hs-nudge{
+  0%,100%{translate:0 0}
+  50%{translate:calc(var(--dx)*4px) calc(var(--dy)*4px)}
+}
+
+/* tombol info "bernapas" */
+.hs-info{animation:hs-breathe 2.6s ease-in-out infinite}
+@keyframes hs-breathe{
+  0%,100%{box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 5px rgba(224,189,120,.14)}
+  50%{box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 9px rgba(224,189,120,.3),0 0 22px rgba(224,189,120,.45)}
+}
+
+/* hover */
+.hs:hover{
+  transform:scale(1.14); color:var(--hs-green-900);
+  background:radial-gradient(circle at 30% 25%,var(--hs-gold-soft),var(--hs-gold));
+  box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 8px rgba(224,189,120,.28),0 0 28px rgba(224,189,120,.6);
+}
+/* ditekan */
+.hs:active{
+  transform:scale(.92);
+  box-shadow:0 2px 6px rgba(0,0,0,.6),0 0 0 3px rgba(224,189,120,.3);
+}
+/* fokus keyboard */
+.hs:focus-visible{outline:3px solid var(--hs-cream); outline-offset:6px}
+
+/* label kecil saat hover (opsional: <span class="tip">Teks</span>) */
+.hs .tip{
+  position:absolute; left:50%; bottom:calc(100% + 14px);
+  transform:translate(-50%,6px);
+  background:var(--hs-green-900); color:var(--hs-cream);
+  border:1px solid var(--hs-gold);
+  font:500 12px "Segoe UI",system-ui,sans-serif;
+  white-space:nowrap; padding:4px 10px; border-radius:6px;
+  opacity:0; pointer-events:none; transition:.18s;
+}
+.hs:hover .tip,.hs:focus-visible .tip{opacity:1; transform:translate(-50%,0)}
+
+/* ukuran kecil untuk layar HP */
+@media (max-width:600px){ .hs{--size:48px} }
+
+/* hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion:reduce){
+  .hs::before,.hs::after,.hs-arrow svg,.hs-info{animation:none}
+}
