@@ -45,7 +45,7 @@ Tiga trek instrumental sintetis orisinal diputar bergantian dengan volume rendah
 
 ## Dokumentasi dan Rujukan
 
-- Pengembang proyek awal **I Gede Ikhsa Garbhacita NP (23550207111072)**, Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya.
+- Pengembang proyek awal **I Gede Ikhsa Garbhacita NP (235150207111072)**, Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya.
 - Panorama diambil dengan HP dan 360 Photo Cam. Foto panorama, detail, dan papan informasi seluruhnya berasal dari dokumentasi pribadi proyek.
 - Materi utama merujuk papan Candi Jago dari Balai Pelestarian Kebudayaan Jawa Timur dan pelat Cagar Budaya Indonesia yang terdapat di galeri.
 - Bacaan pendamping dari repositori Kementerian Pendidikan dan Kebudayaan. [Relief Cerita Bersifat Hindu di Candi Jago](https://repositori.kemendikdasmen.go.id/30739/) · [Album Peninggalan Sejarah dan Purbakala](https://repositori.kemendikdasmen.go.id/7690/1/ALBUM%20PENINGGALAN%20SEJARAH%20DAN%20PURBAKALA.pdf#page=108)
