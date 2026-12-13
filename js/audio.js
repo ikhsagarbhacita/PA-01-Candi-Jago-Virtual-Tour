@@ -15,18 +15,18 @@
         // Tambahkan rekaman lokal jika tersedia, misalnya sejarah: "assets/audios/sejarah.mp3".
     };
 
-    music.preload = "none";
-    music.volume = .15;
+    music.preload = "metadata";
+    music.volume = .65;
     let musicEnabled = true;
     let awaitingGesture = true;
     let musicRequest = 0;
     let current;
-    let controls;
+    const controlSets = new Set();
 
     function showMusic(label, pressed) {
         for (const toggle of musicToggles) {
             toggle.setAttribute("aria-pressed", String(pressed));
-            toggle.textContent = label;
+            toggle.title = label;
         }
     }
 
@@ -34,9 +34,11 @@
         const request = ++musicRequest;
         if (!musicEnabled || document.hidden || current?.state === "playing") {
             music.pause();
+            if (musicEnabled && current?.state === "playing") showMusic("Musik dijeda selama narasi", true);
             return;
         }
         try {
+            if (music.error) music.load();
             await music.play();
             if (request !== musicRequest) return;
             awaitingGesture = false;
@@ -73,9 +75,24 @@
     syncMusic();
 
     function update(state, message) {
-        if (!controls) return;
+        document.documentElement.dataset.narration = state;
+        for (const controls of controlSets) {
+            if (!controls.wrapper.isConnected && controls !== activeControls) {
+                controlSets.delete(controls);
+                continue;
+            }
+            const relevant = controls.key === current?.key;
+            setControls(controls, relevant ? state : "idle", relevant || controls === activeControls ? message : "");
+        }
+    }
+
+    let activeControls;
+
+    function setControls(controls, state, message) {
         controls.play.disabled = state === "playing";
-        controls.play.textContent = state === "paused" ? "Lanjutkan Narasi" : "Putar Narasi";
+        const playLabel = state === "paused" ? "Lanjutkan Narasi" : "Putar Narasi";
+        controls.play.title = playLabel;
+        controls.play.setAttribute("aria-label", playLabel);
         controls.pause.disabled = state !== "playing";
         controls.stop.disabled = state === "idle";
         controls.status.textContent = message;
@@ -112,7 +129,7 @@
             finish(session, "Suara Bahasa Indonesia belum terdeteksi. Tambahkan suara Indonesia di pengaturan perangkat atau coba peramban lain. Teks narasi tersedia di atas.");
             return;
         }
-        const utterance = new SpeechSynthesisUtterance(topic.title + ". " + topic.text);
+        const utterance = new SpeechSynthesisUtterance(topic.narration || topic.text);
         utterance.lang = "id-ID";
         utterance.voice = voice;
         utterance.rate = .90;
@@ -132,7 +149,8 @@
     }
 
     function start(topic, key) {
-        if (current?.state === "paused") {
+        if (current?.key === key && current.state === "playing") return;
+        if (current?.key === key && current.state === "paused") {
             const session = current;
             session.state = "playing";
             if (session.recording) {
@@ -145,7 +163,8 @@
             return;
         }
 
-        const session = {state: "playing"};
+        Tour.stopAudio();
+        const session = {state: "playing", key};
         current = session;
         update("playing", "Menyiapkan Narasi…");
         syncMusic();
@@ -183,22 +202,29 @@
 
     Tour.audioControls = function audioControls(topic, key) {
         const wrapper = document.createElement("section");
+        wrapper.className = "narration-panel";
         const row = document.createElement("div");
         row.className = "actions";
         const status = document.createElement("p");
         status.className = "audio-status";
         status.setAttribute("role", "status");
 
-        function button(label, action) {
+        function button(label, icon, action) {
             const el = document.createElement("button");
-            el.textContent = label;
+            el.type = "button";
+            el.title = label;
+            el.setAttribute("aria-label", label);
+            el.innerHTML = '<svg class="control-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-' + icon + '"/></svg>';
             el.onclick = action;
             row.append(el);
             return el;
         }
 
-        const play = button("Putar Narasi", () => start(topic, key));
-        const pause = button("Jeda", () => {
+        const play = button("Putar Narasi", "play", () => {
+            activeControls = controls;
+            start(topic, key);
+        });
+        const pause = button("Jeda", "pause", () => {
             if (!current) return;
             current.state = "paused";
             if (current.recording) current.recording.pause();
@@ -206,10 +232,11 @@
             update("paused", "Narasi Dijeda.");
             syncMusic();
         });
-        const stop = button("Berhenti", Tour.stopAudio);
-        controls = {play, pause, stop, status};
+        const stop = button("Berhenti", "stop", Tour.stopAudio);
+        const controls = {play, pause, stop, status, wrapper, key};
+        controlSets.add(controls);
         wrapper.append(row, status);
-        update("idle", narrationFiles[key] ? "Rekaman Bahasa Indonesia." : "Narasi menggunakan suara Bahasa Indonesia dari perangkat.");
+        setControls(controls, "idle", narrationFiles[key] ? "Rekaman Bahasa Indonesia." : "Narasi menggunakan suara Bahasa Indonesia dari perangkat.");
         return wrapper;
     };
 })();

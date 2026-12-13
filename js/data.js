@@ -63,36 +63,42 @@ window.Tour = {};
 
     Tour.topics = {
         gerbangDepan: {
+            narration: "Coba lihat pagar di depanmu. Di sebelahnya ada akses rumah warga. Saat foto ini diambil, pengunjung masuk lewat pintu belakang kanan. Di tur, kamu bisa memilih panah di pagar untuk melihat sisi dalam gerbang, atau langsung menuju pintu belakang kanan.",
             title: "Gerbang Depan dan Akses Sementara",
             text: "Di panorama ini, gerbang depan terlihat berpagar dan berdampingan dengan rumah warga. Pada dokumentasi kunjungan, akses masuk menggunakan Pintu Masuk Belakang Kanan. Di tur, pilih pintasan di pagar untuk melihat sisi dalam gerbang dan meneruskan perjalanan ke Jalan Masuk.",
             detail: ["Jalur di depan pagar juga bersinggungan dengan akses rumah warga. Panah ke sisi dalam gerbang dan panah menuju Pintu Masuk Belakang Kanan adalah pintasan antarfoto. Untuk kunjungan langsung, ikuti penunjuk dan arahan penjaga di lokasi karena akses dapat berubah."],
             photos: ["Pintu belakang kanan", "Pos jaga"]
         },
         gerbangBelakang: {
+            narration: "Di sebelah bangunan jaga, terlihat jalur yang dipakai untuk masuk ketika foto ini diambil. Kalau ingin melihat bagian belakang candi, ikuti jalur dekat pos. Jalur berpaving di samping candi membawa kamu ke sisi kiri bangunan utama.",
             title: "Pintu Masuk Belakang Kanan",
             text: "Gerbang belakang kanan menjadi akses masuk pada dokumentasi tur selama pekerjaan pemugaran. Dari sini terlihat jalur di samping bangunan jaga dan halaman di sisi candi.",
             detail: ["Di panorama ini, ikuti jalur dekat pos untuk menuju Bangunan Utama bagian belakang. Panah di jalur berpaving di samping candi menuju Bangunan Utama · Kiri. Posisi gerbang dalam tur merekam kondisi saat pengambilan foto."],
             photos: ["Pintu belakang kanan", "Pos jaga"]
         },
         koridor: {
+            narration: "Sekarang kamu berada di sisi dalam gerbang. Ikuti jalur berpaving di antara pagar dan tanaman. Dari sini, jalurnya membawa kamu ke halaman dan memberi pandangan yang makin terbuka ke arah candi.",
             title: "Koridor di Dalam Gerbang",
             text: "Panorama ini menghadap jalur berpaving di antara pagar dan tanaman. Dari sisi dalam gerbang, jalur ini berlanjut ke Jalan Masuk dan halaman situs.",
             detail: ["Saat gerbang depan tertutup, titik ini tetap bisa dilihat dalam tur. Akses kunjungan yang didokumentasikan berada di Pintu Masuk Belakang Kanan."],
             photos: ["Pintu belakang kanan"]
         },
         orientasi: {
+            narration: "Perhatikan bagaimana jalur berpaving membelok di sekitar bangunan. Dari halaman depan, kamu bisa melihat bentuk candi secara keseluruhan. Kalau mendekat dari sisi kanan atau kiri, coba cari sambungan batu dan deretan pahatan yang sulit terlihat dari kejauhan.",
             title: "Jalur Mengelilingi Bangunan Utama",
             text: "Dari Jalan Masuk Tengah 02, tampak jalur berpaving yang membelok mengitari bangunan utama. Beberapa panah membawa langsung ke sudut pandang sisi depan, kanan, kiri, dan bagian belakang.",
             detail: ["Gunakan Halaman Depan untuk melihat fasad dari jarak yang lebih lebar. Dari sisi bangunan, posisi kamera yang lebih dekat memperlihatkan sambungan batu, baris pahatan, dan kondisi tepi teras."],
             photos: ["Bangunan utama", "Relief candi"]
         },
         halaman: {
+            narration: "Pandang melewati batu bundar di depanmu. Kaki candi tampak seperti susunan teras yang makin kecil ke atas. Coba bandingkan bentuknya dengan foto lama pada papan informasi, lalu perhatikan undakan mana yang paling mudah dikenali dari kedua gambar.",
             title: "Halaman Depan dan Bangunan Utama",
             text: "Dari halaman depan, profil candi terlihat di balik unsur batu bundar di latar depan. Perhatikan bagaimana susunan kaki candi membentuk undakan yang mengecil ke atas.",
             detail: ["Bandingkan bentuk teras pada panorama dengan foto lama di papan informasi. Dari halaman, arah menuju bangunan mengambil jalur berpaving yang mengitari unsur batu di depan kamera."],
             photos: ["Bangunan utama", "Dokumentasi foto lama", "Papan sejarah Candi Jago"]
         },
         batuPemugaran: {
+            narration: "Di dekat pagar, kamu bisa melihat beberapa unsur batu yang didokumentasikan di area pemugaran. Perhatikan sisi yang rata dan bagian yang bentuknya lebih rumit. Catatan pemugaran diperlukan untuk mengetahui fungsi dan letak asli setiap batu.",
             title: "Batu di Area Pemugaran",
             text: "Unsur batu yang terlihat di dekat pagar terdokumentasi di area pemugaran Candi Jago. Foto ini memperlihatkan bentuk serta letaknya saat pengambilan gambar.",
             detail: ["Dokumentasi memperlihatkan beberapa unsur dan blok batu di area kerja. Fungsi dan posisi asli setiap unsur memerlukan identifikasi berdasarkan catatan pemugaran."],
@@ -100,6 +106,7 @@ window.Tour = {};
             references: ["tahapDua"]
         },
         strukturBelakang: {
+            narration: "Kalau kamu menoleh ke dinding belakang, tampak perancah dan blok batu di sekitar area kerja. Laporan tahap kedua mencatat penataan blok andesit pengganti pada bagian tubuh candi. Bandingkan permukaan blok di foto dengan batu yang sudah tersusun di dinding.",
             title: "Struktur Belakang dalam Pemugaran",
             text: "Di sisi belakang, perancah terlihat di sekitar dinding batu dan area kerja. Dokumentasi lapangan memperlihatkan blok pengganti di dekat struktur candi.",
             detail: ["Menurut laporan September 2026, tahap kedua mencakup bagian tubuh candi. Tim menata blok andesit pengganti pada susunan yang dipugar. Bentuk blok dan perancah dapat dibandingkan lewat foto dokumentasi."],
@@ -107,12 +114,14 @@ window.Tour = {};
             references: ["tahapDua", "pemugaran"]
         },
         teras2: {
+            narration: "Coba ikuti selasar batu ini dengan pandanganmu. Di sisi dalam, ada dasar dinding yang menonjol dan pita relief di atasnya. Saat menoleh ke luar, perhatikan bagaimana posisi teras ini membuat halaman di bawah terlihat lebih jauh.",
             title: "Selasar dan Pahatan Lantai 2",
             text: "Di sudut pandang ini, selasar batu mengitari dinding yang dihiasi pita relief. Pandangan ke luar dari teras membantu melihat hubungan antara bangunan bertingkat dan halaman di bawahnya.",
             detail: ["Amati perbedaan antara bidang lantai yang rata, profil batu yang menonjol di dasar dinding, dan panel pahatan di atasnya. Panah samping mengikuti selasar. Panah menuju lantai tiga berada di tengah pandangan depan."],
             photos: ["Relief candi", "Relief 02", "Relief 03", "Bangunan utama"]
         },
         teras3: {
+            narration: "Dari selasar ini, kamu bisa mengamati tubuh candi dari dekat. Coba cari perbedaan antara bidang berpahat dan susunan blok yang tampak lebih terang. Dokumentasi pemugaran mencatat pekerjaan hingga dinding bilik dan ambang pintu.",
             title: "Lantai 3 dan Bagian Tubuh Candi",
             text: "Dari lantai tiga, bagian tubuh candi dan bidang selasar terlihat dari dekat. Pada foto tur, beberapa bagian menampakkan blok batu yang lebih terang dan perlengkapan pekerjaan.",
             detail: ["Laporan November 2026 menyebut pekerjaan pada susunan batu hingga dinding bilik dan ambang pintu. Lihat perbedaan antara area yang menampilkan pahatan dan bidang dengan susunan batu pengganti. Label lantai mengikuti nama dokumentasi tur."],
@@ -120,30 +129,35 @@ window.Tour = {};
             references: ["pemugaran"]
         },
         sejarah: {
+            narration: "Kalau kamu melihat papan informasi di situs, kamu akan menjumpai nama Jajaghu. Kakawin Nagarakretagama mengaitkan candi ini dengan pendharmaan Wisnuwardhana dari Singhasari. Beberapa dasawarsa kemudian, prasasti Manjusri dari tahun seribu tiga ratus empat puluh tiga memberi petunjuk tentang pekerjaan Adityawarman pada masa Majapahit. Coba bandingkan foto lama dengan panorama untuk melihat bagian candi yang masih bisa kamu kenali.",
             title: "Sejarah Candi Jago",
             text: "Candi Jago berada di Desa Tumpang, Kabupaten Malang. Menurut papan informasi situs, Nagarakretagama menyebut candi ini sebagai tempat pendharmaan Wisnuwardhana dari Singhasari. Prasasti Manjusri tahun 1343 menjadi rujukan renovasi pada masa Majapahit oleh Adityawarman.",
             detail: ["Pelat Cagar Budaya di lokasi menyebut nama Jajaghu dan mengaitkan pendirian candi dengan Kertanegara untuk menghormati Wisnuwardhana. Prasasti Manjusri memberi penanda waktu untuk pekerjaan pada masa Majapahit, beberapa dasawarsa sesudah masa Singhasari.","Foto lama pada papan informasi memperlihatkan perubahan kondisi candi dari waktu ke waktu. Bandingkan bentuk bertingkat di foto lama dengan teras dan ambang pintu pada panorama."],
             photos: ["Papan sejarah Candi Jago", "Pelat Cagar Budaya Indonesia", "Dokumentasi foto lama"]
         },
         relief: {
+            narration: "Melihat relief itu mirip mengikuti cerita lewat sederet gambar. Mulailah dari satu panel, lalu amati perubahan pose, tokoh, dan hiasan ketika pandanganmu bergeser ke panel berikutnya. Papan di situs menyebut beberapa kisah, termasuk Tantri dan Arjunawiwaha. Gunakan foto dekat untuk mengamati pahatannya, karena identitas adegan pada tiap foto masih perlu dipastikan.",
             title: "Relief pada Kaki Candi",
             text: "Papan informasi situs mencatat adegan Tantri, Kunjarakarna, Parthayajna, Arjunawiwaha, dan Kresnayana pada sisi kaki candi. Perbesar foto untuk mengamati figur dan susunan panel.",
             detail: ["Relief naratif menyampaikan cerita lewat rangkaian adegan. Dalam foto dekat, perhatikan perubahan tokoh, pose, dan ornamen dari satu bidang batu ke bidang berikutnya.","Papan situs mencatat kisah-kisah dengan latar Hindu dan Buddha. Publikasi BPCB Jawa Timur membahas relief naratif Hindu sebagai bacaan pendamping. Foto detail tur digunakan untuk mengamati bentuk pahatan; identitas adegan pada setiap foto belum dipastikan."],
             photos: ["Relief candi", "Relief 02", "Relief 03", "Relief 04", "Relief 05", "Papan sejarah Candi Jago"]
         },
         arca: {
+            narration: "Coba bandingkan artefak di halaman kanan dan kiri. Kamu bisa mulai dari bentuk, permukaan, dan bagian yang masih utuh. Papan situs membahas arca seperti Amoghapasa Awalokiteswara dan Manjusri dalam konteks tinggalan Candi Jago. Untuk menetapkan nama arca pada tiap foto, kita perlu keterangan objek yang lebih spesifik.",
             title: "Arca dan Fragmen Batu",
             text: "Papan informasi menyebut Amoghapasa Awalokiteswara beserta pengikutnya dan Manjusri dalam pembahasan tinggalan Candi Jago. Foto detail menunjukkan artefak di sisi kanan dan kiri halaman. Nama tokoh yang disebut papan merupakan konteks situs. Identitas objek pada masing-masing foto belum terkonfirmasi.",
             detail: ["Pelat informasi menempatkan Candi Jago dalam konteks Siwa-Buddha pada masa Singhasari. Papan situs menyebut arca Amoghapasa Awalokiteswara dan Manjusri sebagai bagian dari tinggalan yang dibahas.","Foto dari kedua sisi halaman memperlihatkan objek batu dengan bentuk dan letak yang berbeda. Gunakan foto untuk membandingkan permukaan, ukuran relatif, dan bagian yang masih utuh."],
             photos: ["Artefak sisi kanan", "Artefak sisi kiri", "Papan sejarah Candi Jago"]
         },
         arsitektur: {
+            narration: "Lihat bagaimana kaki candi tersusun dari teras yang mengecil ke atas. Menurut papan informasi, bangunan dari batu andesit ini menghadap ke barat, dan kakinya memiliki tiga tingkat. Saat mendekati bagian atas lewat panorama, coba lihat ambang pintu dan arah pandang kembali ke halaman.",
             title: "Arsitektur Berundak",
             text: "Menurut papan informasi, Candi Jago dibangun dari batu andesit dan menghadap ke barat. Kaki bangunannya berundak tiga tingkat. Dua anak tangga menghubungkan antartingkat, sedangkan bagian badan yang tersisa mencakup ambang pintu.",
             detail: ["Dalam dokumentasi tur, beberapa sudut pandang berada di selasar yang mengelilingi tubuh bangunan. Papan menjelaskan orientasi bangunan terhadap barat serta susunan kaki berundak. Label lantai pada tur mengikuti nama panorama lapangan.","Dekat bagian atas, ambang pintu dan susunan batu di sekelilingnya terlihat dari beberapa sudut. Foto dari dalam memperlihatkan arah pandangan kembali ke halaman."],
             photos: ["Bangunan utama", "Pintu masuk bagian atas", "Sisi bagian atas", "Sisi kanan ambang pintu", "Sisi kiri ambang pintu", "Pandangan dari dalam", "Pandangan ke bawah", "Papan sejarah Candi Jago"]
         },
         pelestarian: {
+            narration: "Perancah dan blok batu di sekitar candi merekam pekerjaan yang berlangsung saat situs difoto. Papan informasi mencatat kajian kerusakan struktur pada tahun dua ribu lima belas, lalu pekerjaan pemugaran pada kaki candi pada tahun dua ribu dua puluh lima. Dokumentasi tahap berikutnya menunjukkan pekerjaan pada tubuh candi. Coba lihat foto lama dan foto pemugaran secara berdampingan untuk memahami perubahan yang dicatat.",
             title: "Pemugaran dan Pelestarian",
             text: "Papan informasi mencatat kajian teknis kerusakan struktur pada 2015 dan pemugaran oleh Balai Pelestarian Kebudayaan Wilayah XI pada 2025. Lihat foto dokumentasi untuk mengamati susunan batu, perancah, dan kondisi situs saat pengambilan gambar.",
             detail: ["Pekerjaan yang terdokumentasi dimulai pada 2025 pada bagian kaki candi. Laporan September 2026 mencatat tahap kedua yang menangani bagian tubuh candi. Pada November 2026, tim masih mengerjakan susunan batu menuju bagian bilik dan ambang pintu.","Papan dekat area belakang merekam riwayat pemugaran melalui foto dan denah. Di sekitar candi, perancah, material, dan susunan batu pada panorama memperlihatkan kondisi ketika dokumentasi diambil."],
@@ -151,6 +165,7 @@ window.Tour = {};
             photos: ["Papan pemugaran", "Denah dan riwayat", "Batu di area pemugaran", "Area pemugaran 02", "Area pemugaran 03", "Detail susunan batu"]
         },
         akses: {
+            narration: "Perhatikan jalur yang menanjak di sisi tembok. Arahnya menuju gerbang depan Candi Jago, yang berada dekat dengan lingkungan warga Tumpang. Saat panorama ini diambil, akses kunjungan diarahkan ke pintu belakang kanan. Ikuti panah untuk melihat situasinya dari dekat.",
             title: "Akses Menuju Situs",
             text: "Dari Jalan Raya, jalur menanjak di sisi tembok mengarah ke gerbang depan situs. Panorama ini memperlihatkan hubungan situs dengan jalan lingkungan di Tumpang.",
             detail: ["Panorama Jalan Raya menghadap jalan menanjak di sisi tembok menuju gerbang depan. Gerbang depan terlihat berpagar pada dokumentasi. Rute masuk yang direkam beralih ke Pintu Masuk Belakang Kanan."],
@@ -172,7 +187,7 @@ window.Tour = {};
         scene("tengah", "Jalan Masuk · Tengah", "Jalan_Masuk_Candi_Jago_(Tengah)", 0.231, "sejarah", 0.209, 0.437),
         scene("tengah-02", "Jalan Masuk · Tengah 02", "Jalan_Masuk_Candi_Jago_(Tengah_02)", 0.249, "orientasi", 0.253, 0.444),
         scene("halaman", "Halaman Depan", "Situs_Tengah_Depan_Bangunan_Utama", 0.242, "halaman", 0.25, 0.528),
-        scene("halaman-kanan", "Halaman Kanan", "Situs_Kanan_Candi_Jago", .21, "arca", .18),
+        scene("halaman-kanan", "Halaman Kanan", "Situs_Kanan_Candi_Jago", .21, "arca", .21, .478),
         scene("halaman-kiri", "Halaman Kiri", "Situs_Kiri_Candi_Jago", .23, "arca", .23),
         scene("depan", "Bangunan Utama · Depan", "Situs_Utama_Bagian_Depan_", 0.225, "arsitektur", 0.222, 0.458),
         scene("kanan", "Bangunan Utama · Kanan", "Situs_Utama_Bagian_Kanan", 0.34, "relief", 0.23, 0.438),
@@ -202,15 +217,15 @@ window.Tour = {};
         Tour.byId[from].routes.push({to, u, v, dir, virtual: true});
     }
 
-    link("raya", "gerbang", .219, .119, "up", "down", .616, .648);
+    link("raya", "gerbang", .219, .707, "up", "down", .616, .648);
     shortcut("gerbang", "gerbang-01", .206, .565, "up");
-    shortcut("gerbang", "gerbang-belakang", .468, .605, "right");
+    shortcut("gerbang", "gerbang-belakang", .468, .605, "left");
     shortcut("gerbang-01", "gerbang", .766, .555, "down");
     link("gerbang-01", "masuk", .289, .771);
     link("masuk", "tengah", .255, .731);
     link("tengah", "tengah-02", .235, .797, "up", "down", .62, .634);
-    link("tengah", "halaman-kiri", .815, .744, "left", "right", .734, .624);
-    link("tengah", "halaman-kanan", .542, .719, "right", "left", .644, .632);
+    link("tengah", "halaman-kiri", .815, .744, "right", "right", .734, .624);
+    link("tengah", "halaman-kanan", .542, .719, "left", "up", .644, .632);
     link("tengah-02", "halaman", .086, .710, "up", "down", .615, .642);
     shortcut("tengah-02", "teras-2-depan", .296, .549, "up");
     shortcut("tengah-02", "depan", .113, .697, "up");
@@ -220,8 +235,8 @@ window.Tour = {};
     link("halaman", "depan", .157, .687, "up", "down", .626, .628);
     link("depan", "kanan", .449, .984, "right", "left", .622, .635);
     link("depan", "kiri", .071, .538, "left", "right", .620, .634);
-    link("kanan", "belakang", .458, .807, "right", "left", .620, .659);
-    link("kiri", "belakang", .081, .279, "left", "right", .620, .658);
+    link("kanan", "belakang", .458, .824, "up", "right", .620, .659);
+    link("kiri", "belakang", .081, .297, "up", "left", .620, .658);
     shortcut("kanan", "gerbang-belakang", .452, .705, "right");
     shortcut("kiri", "gerbang-belakang", .077, .706, "left");
     link("belakang", "gerbang-belakang", .314, .151, "up", "up", .59, .651);

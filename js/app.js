@@ -223,12 +223,41 @@
         previous?.dispose();
     }
 
+    let guideShown = false;
+    let autoNarration = true;
+    const brief = $("scene-brief");
+    const briefAudio = $("brief-audio");
+
+    function playSceneNarration() {
+        if (autoNarration && !panel.open && !brief.hidden && !document.hidden) {
+            briefAudio.querySelector("button")?.click();
+        }
+    }
+
+    function showSceneBrief(target) {
+        const topic = Tour.topics[target.topic];
+        $("brief-title").textContent = topic.title;
+        $("brief-text").textContent = topic.narration.match(/^.+?[.!?](?:\s|$)/)?.[0].trim() || topic.text;
+        briefAudio.replaceChildren(Tour.audioControls(topic, target.topic));
+        brief.hidden = false;
+        playSceneNarration();
+    }
+
+    $("brief-more").addEventListener("click", () => showCurrentInfo());
+    $("auto-narration").addEventListener("click", event => {
+        autoNarration = !autoNarration;
+        event.currentTarget.setAttribute("aria-pressed", String(autoNarration));
+        if (autoNarration) playSceneNarration();
+        else Tour.stopAudio();
+    });
+
     async function changeScene(id, retry = false) {
         const target = Tour.byId[id];
         if (!target || (!mesh && !flatMode) || $("tour").hidden) return;
         const ticket = ++latest;
         pending = id;
         Tour.stopAudio();
+        brief.hidden = true;
         $("retry").hidden = true;
         $("hotspots").hidden = true;
         $("load-notice").hidden = false;
@@ -263,13 +292,15 @@
                 // Mode privat dapat memblokir penyimpanan.
             }
             updateProgress();
+            showSceneBrief(target);
         } catch (error) {
             if (ticket !== latest) return;
             console.warn("Panorama gagal dimuat", target.src, error);
             $("load-message").textContent = target.title + " gagal dimuat. " + error.message
-                + " Coba lagi, atau buka Info dan Lokasi.";
+                + " Coba lagi, atau buka Lokasi.";
             $("hotspots").hidden = false;
             $("retry").hidden = false;
+            brief.hidden = !current;
         } finally {
             if (loaded?.temporary && loaded.url !== flatSource) URL.revokeObjectURL(loaded.url);
         }
@@ -292,8 +323,12 @@
             else scene.resize?.();
         });
         trackHotspots();
-        changeScene(current?.id || Tour.scenes[0].id);
         $("scene-title").focus();
+        if (!guideShown) {
+            guideShown = true;
+            openPanel("tour-guide");
+        }
+        changeScene(current?.id || Tour.scenes[0].id);
         $("landing-status").textContent = "";
         $("start").disabled = false;
     }
@@ -377,6 +412,24 @@
     showSlide(0);
     updateSlideshow();
 
+    function guideIcon(icon, parent) {
+        const badge = element("span", "", parent);
+        badge.className = "guide-icon";
+        badge.dataset.icon = icon;
+        badge.setAttribute("aria-hidden", "true");
+        if (icon === "info") {
+            badge.classList.add("guide-hotspot");
+            badge.textContent = "i";
+        } else if (icon === "arrow") {
+            badge.classList.add("guide-hotspot");
+            badge.innerHTML = '<svg class="control-icon" viewBox="0 0 24 24"><use href="#chev"/></svg>';
+        } else if (icon === "narration" || icon === "music") {
+            badge.innerHTML = '<svg class="control-icon" viewBox="0 0 24 24"><use href="#icon-' + icon + '"/></svg>';
+        } else if (icon === "drag") {
+            badge.textContent = "↔";
+        }
+    }
+
     function guidePanel() {
         if (location.protocol === "file:") {
             element("p", "Dari file ini, tur akan memakai Mode Kompatibel. Jalankan tur melalui Live Server di VS Code atau perintah node server.cjs untuk membuka tampilan 3D.");
@@ -390,16 +443,22 @@
         const body = table.createTBody();
         const rows = [
             ["Panah di Panorama", "Pilih panah untuk berpindah ke titik yang terhubung. Label Pintasan berarti lompat antarfoto."],
-            ["Tombol i dan Info", "Buka materi lokasi, foto detail, dan narasi Bahasa Indonesia."],
+            ["Penanda i dan Info Lengkap", "Buka materi lokasi, foto detail, dan narasi Bahasa Indonesia."],
             ["Daftar Lokasi", "Pilih titik mana pun atau lihat jalur yang terhubung dari lokasi aktif."],
             ["Galeri", "Pilih foto untuk melihatnya dalam ukuran besar."],
             ["Kuis", "Jawab soal teks dan gambar. Pembahasan muncul setelah memilih jawaban."],
             ["Reset Pandangan", "Kembalikan kamera ke arah awal lokasi."],
             ["Musik", "Musik mulai otomatis jika peramban mengizinkan, atau saat interaksi pertama. Musik dijeda saat narasi dibacakan."]
         ];
-        for (const [control, instruction] of rows) {
+        const icons = ["arrow", "info", "locations", "gallery", "quiz", "reset", "music"];
+        for (const [index, [control, instruction]] of rows.entries()) {
             const row = body.insertRow();
-            element("th", control, row).scope = "row";
+            const heading = element("th", "", row);
+            heading.scope = "row";
+            const label = element("span", "", heading);
+            label.className = "guide-control";
+            guideIcon(icons[index], label);
+            element("span", control, label);
             element("td", instruction, row);
         }
         element("h3", "Kontrol Keyboard");
@@ -440,7 +499,7 @@
         }
         panelView = view;
         renderPanel();
-        if (!panel.open) panel.showModal();
+        if (!panel.open) { panel.returnValue = ""; panel.showModal(); }
         updateSlideshow();
         panel.scrollTop = 0;
     }
@@ -468,13 +527,35 @@
         Tour.stopAudio();
         content.replaceChildren();
         const titles = {
-            guide: "Panduan", about: "Tentang Tur", locations: "Daftar Lokasi",
+            guide: "Panduan", "tour-guide": "Sebelum menjelajahi Candi Jago", about: "Tentang Tur", locations: "Daftar Lokasi",
             gallery: "Galeri Dokumentasi", quiz: "Kuis Candi Jago",
             info: Tour.topics[panelTopic || infoLocation().topic].title
         };
         $("panel-title").textContent = panelView === "photo" ? selectedPhoto.title : titles[panelView];
 
         switch (panelView) {
+            case "tour-guide": {
+                const steps = [
+                    ["drag", "Lihat sekeliling", "Seret panorama dengan mouse atau jari."],
+                    ["arrow", "Pindah titik", "Pilih panah di panorama atau buka Lokasi."],
+                    ["info", "Kenali yang kamu lihat", "Buka ringkasan di sudut panorama. Pilih Info Lengkap atau penanda i untuk membaca materi lengkap dan melihat foto."],
+                    ["narration", "Dengarkan sambil menjelajah", "Narasi diputar saat tiba di lokasi. Gunakan tombol di ringkasan untuk menjeda atau menghentikan, atau matikan Narasi Otomatis di bilah tur."]
+                ];
+                const list = element("ul", "");
+                list.className = "tour-guide-list";
+                for (const [icon, title, text] of steps) {
+                    const row = element("li", "", list);
+                    guideIcon(icon, row);
+                    const copy = element("div", "", row);
+                    element("strong", title, copy);
+                    element("p", text, copy);
+                }
+                button("Mulai Eksplorasi", () => {
+                    panel.close("explore");
+                    playSceneNarration();
+                }).className = "primary";
+                break;
+            }
             case "guide":
                 guidePanel();
                 break;
@@ -511,7 +592,7 @@
                 const key = panelTopic || location.topic;
                 const topic = Tour.topics[key];
                 element("p", location.title).className = "place";
-                element("p", topic.text);
+                element("p", topic.text).className = "info-summary";
                 content.append(Tour.audioControls(topic, key));
                 if (topic.detail?.length) {
                     const details = element("section", "");
@@ -551,6 +632,18 @@
         }
     }
 
+    const buttonFeedback = new WeakMap();
+    document.addEventListener("click", event => {
+        const target = event.target.closest?.("button:enabled");
+        if (!event.isTrusted || !target || target.classList.contains("hs") ||
+                motion.matches || typeof target.animate !== "function") return;
+        buttonFeedback.get(target)?.cancel();
+        buttonFeedback.set(target, target.animate(
+            [{scale: ".95"}, {scale: "1.035"}, {scale: "1"}],
+            {duration: 240, easing: "ease-out"}
+        ));
+    }, {capture: true});
+
     $("start").addEventListener("click", startTour);
     $("reset").addEventListener("click", resetView);
     $("retry").addEventListener("click", () => changeScene(pending, true));
@@ -581,12 +674,13 @@
 
     document.querySelectorAll("[data-panel]").forEach(item => {
         item.addEventListener("click", () => {
-            if (item.dataset.panel === "info") showCurrentInfo();
-            else openPanel(item.dataset.panel);
+            openPanel(item.dataset.panel);
         });
     });
     panel.addEventListener("close", () => {
-        Tour.stopAudio();
+        if (panelView === "tour-guide") {
+            if (panel.returnValue !== "explore") playSceneNarration();
+        } else Tour.stopAudio();
         updateSlideshow();
         if (focusReturn?.isConnected) focusReturn.focus();
     });
