@@ -471,7 +471,7 @@
         element("h3", "Tentang Proyek");
         element("p", "Candi Jago VR Tour adalah tur edukasi situs Candi Jago di Tumpang, Kabupaten Malang. Jelajahi 24 lokasi 360° dan amati detail relief, arsitektur, serta dokumentasi pemugaran.");
         element("h3", "Pengembang");
-        element("p", "I Gede Ikhsa Garbhacita NP (23550207111072) · Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya.");
+        element("p", "I Gede Ikhsa Garbhacita NP (235150207111072) · Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya.");
         element("h3", "Dokumentasi dan Referensi");
         element("p", "Foto berasal dari dokumentasi pribadi. Panorama diambil dengan HP dan 360 Photo Cam. Materi merujuk papan informasi di lokasi dan publikasi Kementerian Pendidikan dan Kebudayaan.");
         sourceLink("Relief Cerita Bersifat Hindu di Candi Jago", Tour.sources.relief);
